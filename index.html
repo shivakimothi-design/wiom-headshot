@@ -4,49 +4,183 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Have You Seen This? | Wiom in TVF's Headshot</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<meta property="og:title" content="TVF just dropped a new series. Wiom is in it.">
+<meta property="og:description" content="Headshot — a TVF Original esports drama. Wiom features across all 5 episodes.">
+<meta property="og:image" content="https://img.youtube.com/vi/mYtacj7qE-k/maxresdefault.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
 body {
-  background: #0a0a0f;
+  background: #08080c;
   color: #e0e0e0;
   font-family: 'Inter', sans-serif;
   line-height: 1.6;
+  overflow-x: hidden;
 }
 
-.page {
+/* ===== HERO — FULL SCREEN OPENING ===== */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px 24px;
+  overflow: hidden;
+}
+
+/* Background glow */
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -30%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 800px;
+  height: 800px;
+  background: radial-gradient(circle, rgba(217,0,141,0.12) 0%, rgba(217,0,141,0.03) 40%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+  animation: breathe 6s ease-in-out infinite;
+}
+@keyframes breathe {
+  0%, 100% { opacity: 0.6; transform: translateX(-50%) scale(1); }
+  50% { opacity: 1; transform: translateX(-50%) scale(1.1); }
+}
+
+/* Second glow — bottom right */
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: -20%;
+  right: -10%;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(88,28,255,0.08) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 640px;
+}
+
+.hero-tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.35);
+  margin-bottom: 28px;
+  opacity: 0;
+  animation: fadeIn 0.8s ease forwards 0.2s;
+}
+
+.hero-title {
+  font-size: clamp(30px, 7vw, 54px);
+  font-weight: 900;
+  line-height: 1.15;
+  color: #fff;
+  letter-spacing: -0.5px;
+  opacity: 0;
+  animation: fadeUp 0.9s ease forwards 0.4s;
+}
+.hero-title .pink {
+  color: #D9008D;
+  position: relative;
+}
+.hero-title .pink::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, #D9008D, rgba(217,0,141,0));
+  border-radius: 2px;
+}
+
+.hero-sub {
+  font-size: 16px;
+  color: rgba(255,255,255,0.45);
+  margin-top: 20px;
+  font-weight: 400;
+  opacity: 0;
+  animation: fadeIn 0.8s ease forwards 0.8s;
+}
+
+.scroll-hint {
+  position: absolute;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  opacity: 0;
+  animation: fadeIn 1s ease forwards 1.4s;
+}
+.scroll-hint span {
+  font-size: 11px;
+  color: rgba(255,255,255,0.2);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+.scroll-arrow {
+  width: 20px;
+  height: 20px;
+  border-right: 2px solid rgba(255,255,255,0.15);
+  border-bottom: 2px solid rgba(255,255,255,0.15);
+  transform: rotate(45deg);
+  animation: bounce 2s ease-in-out infinite;
+}
+@keyframes bounce {
+  0%, 100% { transform: rotate(45deg) translateY(0); }
+  50% { transform: rotate(45deg) translateY(6px); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ===== CONTENT SECTION ===== */
+.content {
   max-width: 680px;
   margin: 0 auto;
-  padding: 40px 24px 60px;
+  padding: 0 24px 80px;
 }
-
-/* ===== OPENER ===== */
-.opener {
-  text-align: center;
-  margin-bottom: 40px;
-}
-.opener .hey {
-  font-size: 14px;
-  color: rgba(255,255,255,0.4);
-  letter-spacing: 1px;
-  margin-bottom: 12px;
-}
-.opener h1 {
-  font-size: clamp(24px, 5vw, 36px);
-  font-weight: 800;
-  line-height: 1.3;
-  color: #fff;
-}
-.opener h1 .pink { color: #D9008D; }
 
 /* ===== TRAILER ===== */
 .trailer {
-  margin: 36px 0;
-  border-radius: 14px;
+  margin: 0 0 60px;
+  border-radius: 16px;
   overflow: hidden;
   aspect-ratio: 16/9;
-  box-shadow: 0 8px 40px rgba(0,0,0,0.6);
+  box-shadow:
+    0 0 0 1px rgba(217,0,141,0.15),
+    0 20px 60px rgba(0,0,0,0.7),
+    0 0 80px rgba(217,0,141,0.06);
+  transform: translateY(0);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.trailer:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 0 0 1px rgba(217,0,141,0.25),
+    0 24px 70px rgba(0,0,0,0.8),
+    0 0 100px rgba(217,0,141,0.1);
 }
 .trailer iframe {
   width: 100%;
@@ -56,161 +190,240 @@ body {
 
 /* ===== THE STORY ===== */
 .story {
-  margin: 40px 0;
-  font-size: 16px;
-  color: rgba(255,255,255,0.75);
+  margin: 0 0 50px;
+  font-size: 17px;
+  color: rgba(255,255,255,0.65);
 }
 .story p {
-  margin-bottom: 16px;
+  margin-bottom: 18px;
 }
 .story .highlight {
   color: #fff;
   font-weight: 600;
 }
-.story .wiom-moment {
-  background: rgba(217, 0, 141, 0.08);
+
+.wiom-moment {
+  position: relative;
+  background: linear-gradient(135deg, rgba(217,0,141,0.08), rgba(88,28,255,0.05));
+  border: 1px solid rgba(217,0,141,0.12);
   border-left: 3px solid #D9008D;
-  padding: 16px 20px;
-  border-radius: 0 10px 10px 0;
-  margin: 24px 0;
-  font-size: 15px;
+  padding: 20px 24px;
+  border-radius: 0 14px 14px 0;
+  margin: 28px 0;
+  font-size: 16px;
   color: rgba(255,255,255,0.85);
+  line-height: 1.7;
+}
+.wiom-moment::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -3px; bottom: 0;
+  width: 3px;
+  background: linear-gradient(180deg, #D9008D, #581CFF);
 }
 
 /* ===== EPISODES ===== */
 .episodes {
-  margin: 44px 0;
+  margin: 0 0 50px;
 }
 .episodes h2 {
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 700;
-  color: #fff;
-  margin-bottom: 20px;
+  color: rgba(255,255,255,0.5);
+  margin-bottom: 18px;
+  letter-spacing: 0.5px;
 }
 .ep-list {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
 }
 .ep {
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding: 14px 18px;
-  background: rgba(255,255,255,0.03);
-  border: 1px solid rgba(255,255,255,0.06);
-  border-radius: 10px;
-  transition: background 0.2s;
+  gap: 16px;
+  padding: 16px 20px;
+  background: rgba(255,255,255,0.02);
+  border: 1px solid rgba(255,255,255,0.05);
+  border-radius: 12px;
+  transition: all 0.25s ease;
 }
 .ep:hover {
-  background: rgba(255,255,255,0.06);
+  background: rgba(255,255,255,0.05);
+  border-color: rgba(255,255,255,0.1);
+  transform: translateX(4px);
 }
 .ep-num {
-  font-size: 12px;
-  font-weight: 700;
-  color: rgba(255,255,255,0.3);
-  min-width: 22px;
+  font-size: 24px;
+  font-weight: 800;
+  color: rgba(255,255,255,0.08);
+  min-width: 36px;
+  font-variant-numeric: tabular-nums;
 }
 .ep-date {
   flex: 1;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 500;
-  color: rgba(255,255,255,0.7);
+  color: rgba(255,255,255,0.65);
 }
 .ep-status {
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 700;
-  padding: 4px 12px;
+  padding: 5px 14px;
   border-radius: 50px;
-  letter-spacing: 0.5px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
 }
 .ep-status.live {
-  background: #D9008D;
+  background: linear-gradient(135deg, #D9008D, #ff1493);
   color: #fff;
+  box-shadow: 0 2px 12px rgba(217,0,141,0.3);
+}
+.ep-status.thisweek {
+  background: rgba(217,0,141,0.12);
+  color: #D9008D;
+  border: 1px solid rgba(217,0,141,0.2);
 }
 .ep-status.upcoming {
-  background: rgba(255,255,255,0.06);
-  color: rgba(255,255,255,0.4);
+  background: rgba(255,255,255,0.04);
+  color: rgba(255,255,255,0.3);
 }
 .ep.is-live {
-  border-color: rgba(217,0,141,0.2);
-  background: rgba(217,0,141,0.04);
+  border-color: rgba(217,0,141,0.15);
+  background: rgba(217,0,141,0.03);
+}
+.ep.is-live .ep-num { color: rgba(217,0,141,0.2); }
+.ep.is-live .ep-date { color: rgba(255,255,255,0.8); }
+
+.ep.is-thisweek {
+  border-color: rgba(217,0,141,0.1);
 }
 
 /* ===== WATCH LINK ===== */
 .watch-section {
   text-align: center;
-  margin: 44px 0 20px;
+  margin: 50px 0 24px;
 }
 .watch-btn {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  padding: 14px 32px;
-  background: #D9008D;
+  padding: 16px 36px;
+  background: linear-gradient(135deg, #D9008D, #c2007e);
   color: #fff;
   text-decoration: none;
-  border-radius: 50px;
+  border-radius: 60px;
   font-size: 15px;
   font-weight: 600;
-  transition: all 0.2s;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 20px rgba(217,0,141,0.25);
 }
 .watch-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 24px rgba(217,0,141,0.35);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 32px rgba(217,0,141,0.4);
+}
+.watch-btn svg {
+  width: 18px;
+  height: 18px;
+  fill: #fff;
 }
 .watch-note {
   margin-top: 14px;
   font-size: 13px;
-  color: rgba(255,255,255,0.3);
+  color: rgba(255,255,255,0.25);
 }
 
 /* ===== SHARE ===== */
 .share {
   text-align: center;
-  margin-top: 36px;
-  padding-top: 28px;
-  border-top: 1px solid rgba(255,255,255,0.06);
+  margin-top: 40px;
+  padding-top: 32px;
+  border-top: 1px solid rgba(255,255,255,0.05);
 }
 .share p {
-  font-size: 13px;
-  color: rgba(255,255,255,0.35);
-  margin-bottom: 12px;
+  font-size: 14px;
+  color: rgba(255,255,255,0.3);
+  margin-bottom: 14px;
 }
 .share-links {
   display: flex;
   justify-content: center;
-  gap: 20px;
+  gap: 24px;
 }
 .share-links a {
   font-size: 13px;
-  color: rgba(255,255,255,0.45);
+  color: rgba(255,255,255,0.35);
   text-decoration: none;
   font-weight: 500;
-  transition: color 0.2s;
+  padding: 6px 16px;
+  border-radius: 50px;
+  border: 1px solid rgba(255,255,255,0.06);
+  transition: all 0.2s;
 }
-.share-links a:hover { color: #D9008D; }
+.share-links a:hover {
+  color: #D9008D;
+  border-color: rgba(217,0,141,0.2);
+  background: rgba(217,0,141,0.05);
+}
+
+/* ===== DIVIDER ===== */
+.divider {
+  width: 40px;
+  height: 2px;
+  background: linear-gradient(90deg, #D9008D, transparent);
+  margin: 0 auto 50px;
+  border-radius: 2px;
+}
+
+/* ===== SCROLL REVEAL ===== */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
 
 /* ===== RESPONSIVE ===== */
 @media (max-width: 500px) {
-  .page { padding: 30px 16px 50px; }
-  .ep { padding: 12px 14px; gap: 10px; }
-  .ep-date { font-size: 13px; }
+  .content { padding: 0 16px 60px; }
+  .ep { padding: 14px 16px; gap: 12px; }
+  .ep-num { font-size: 20px; min-width: 28px; }
+  .ep-date { font-size: 14px; }
+  .story { font-size: 16px; }
+  .share-links { gap: 12px; }
+  .share-links a { padding: 6px 12px; font-size: 12px; }
 }
 </style>
 </head>
 <body>
 
-<div class="page">
-
-  <!-- OPENER -->
-  <div class="opener">
-    <div class="hey">Team Wiom</div>
-    <h1>TVF just dropped a new series.<br>And <span class="pink">Wiom is in it.</span></h1>
+<!-- ===== FULL SCREEN HERO ===== -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-tag">Team Wiom</div>
+    <h1 class="hero-title">
+      TVF just dropped<br>a new series.<br>
+      <span class="pink">Wiom is in it.</span>
+    </h1>
+    <p class="hero-sub">
+      Headshot &mdash; a 5-episode esports drama.<br>
+      Two episodes are already live. Have you watched yet?
+    </p>
   </div>
+  <div class="scroll-hint">
+    <span>Watch</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- ===== CONTENT ===== -->
+<div class="content">
 
   <!-- TRAILER -->
-  <div class="trailer">
+  <div class="trailer reveal">
     <iframe
       src="https://www.youtube.com/embed/mYtacj7qE-k?si=3H6YuKsFVe4mrOxh"
       title="TVF HEADSHOT - Trailer"
@@ -219,43 +432,49 @@ body {
     </iframe>
   </div>
 
+  <div class="divider"></div>
+
   <!-- THE STORY -->
-  <div class="story">
+  <div class="story reveal">
     <p>
-      It's called <span class="highlight">Headshot</span> &mdash; a TVF original about the world of esports.
-      A young gamer trying to go pro, family pressure, rivalries, the whole grind.
+      It's called <span class="highlight">Headshot</span> &mdash; a TVF original about the world of competitive gaming.
+      A young guy trying to go pro, family that doesn't get it, rivals who want the same thing.
       Siddharth Nigam plays the lead. It's actually really well made.
     </p>
 
     <div class="wiom-moment">
-      Wiom shows up across all 5 episodes. Not as an ad &mdash; it's woven into the story.
-      Keep an eye out when you watch.
+      Here's the cool part &mdash; Wiom shows up across all 5 episodes. Not as an ad. It's part of the story.
+      Watch and see if you can spot it.
     </div>
 
     <p>
-      Two episodes are already out. If you haven't watched yet, now's a good time &mdash;
-      new episodes are dropping every week.
+      Two episodes are already out and new ones drop every week through April 17.
+      Worth a watch if you haven't seen it yet.
     </p>
   </div>
 
   <!-- EPISODES -->
-  <div class="episodes">
+  <div class="episodes reveal">
     <h2>Episodes</h2>
     <div class="ep-list">
-      <div class="ep is-live">
-        <div class="ep-num">01</div>
-        <div class="ep-date">March 20</div>
-        <span class="ep-status live">OUT NOW</span>
-      </div>
-      <div class="ep is-live">
-        <div class="ep-num">02</div>
-        <div class="ep-date">March 27</div>
-        <span class="ep-status live">OUT NOW</span>
-      </div>
-      <div class="ep">
+      <a href="https://www.youtube.com/@TheViralFever" target="_blank" style="text-decoration:none;color:inherit;">
+        <div class="ep is-live">
+          <div class="ep-num">01</div>
+          <div class="ep-date">March 20</div>
+          <span class="ep-status live">WATCH NOW</span>
+        </div>
+      </a>
+      <a href="https://www.youtube.com/@TheViralFever" target="_blank" style="text-decoration:none;color:inherit;">
+        <div class="ep is-live">
+          <div class="ep-num">02</div>
+          <div class="ep-date">March 27</div>
+          <span class="ep-status live">WATCH NOW</span>
+        </div>
+      </a>
+      <div class="ep is-thisweek">
         <div class="ep-num">03</div>
         <div class="ep-date">April 3</div>
-        <span class="ep-status upcoming">THIS WEEK</span>
+        <span class="ep-status thisweek">THIS WEEK</span>
       </div>
       <div class="ep">
         <div class="ep-num">04</div>
@@ -271,24 +490,35 @@ body {
   </div>
 
   <!-- WATCH -->
-  <div class="watch-section">
+  <div class="watch-section reveal">
     <a href="https://www.youtube.com/@TheViralFever" target="_blank" class="watch-btn">
+      <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
       Watch on YouTube
     </a>
     <div class="watch-note">Free on TVF's YouTube channel</div>
   </div>
 
   <!-- SHARE -->
-  <div class="share">
+  <div class="share reveal">
     <p>Know someone who'd enjoy this? Pass it along.</p>
     <div class="share-links">
       <a href="https://wa.me/?text=Have%20you%20seen%20TVF%27s%20new%20series%20Headshot%3F%20It%27s%20about%20esports%20and%20it%27s%20actually%20really%20good.%20https%3A%2F%2Fyoutu.be%2FmYtacj7qE-k" target="_blank">WhatsApp</a>
-      <a href="https://twitter.com/intent/tweet?text=Watching%20TVF%27s%20new%20series%20Headshot%20%E2%80%94%20esports%20drama%20done%20right.%20Check%20it%20out%3A%20https%3A%2F%2Fyoutu.be%2FmYtacj7qE-k" target="_blank">X</a>
+      <a href="https://twitter.com/intent/tweet?text=Watching%20TVF%27s%20new%20series%20Headshot%20%E2%80%94%20esports%20drama%20done%20right.%20https%3A%2F%2Fyoutu.be%2FmYtacj7qE-k" target="_blank">X</a>
       <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fyoutu.be%2FmYtacj7qE-k" target="_blank">LinkedIn</a>
     </div>
   </div>
 
 </div>
+
+<script>
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) entry.target.classList.add('visible');
+  });
+}, { threshold: 0.15 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
 
 </body>
 </html>
