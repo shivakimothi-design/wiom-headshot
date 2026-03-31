@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Have You Seen This? | Wiom in TVF's Headshot</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: #0a0a0f;
+  color: #e0e0e0;
+  font-family: 'Inter', sans-serif;
+  line-height: 1.6;
+}
+
+.page {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 40px 24px 60px;
+}
+
+/* ===== OPENER ===== */
+.opener {
+  text-align: center;
+  margin-bottom: 40px;
+}
+.opener .hey {
+  font-size: 14px;
+  color: rgba(255,255,255,0.4);
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+.opener h1 {
+  font-size: clamp(24px, 5vw, 36px);
+  font-weight: 800;
+  line-height: 1.3;
+  color: #fff;
+}
+.opener h1 .pink { color: #D9008D; }
+
+/* ===== TRAILER ===== */
+.trailer {
+  margin: 36px 0;
+  border-radius: 14px;
+  overflow: hidden;
+  aspect-ratio: 16/9;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.6);
+}
+.trailer iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+/* ===== THE STORY ===== */
+.story {
+  margin: 40px 0;
+  font-size: 16px;
+  color: rgba(255,255,255,0.75);
+}
+.story p {
+  margin-bottom: 16px;
+}
+.story .highlight {
+  color: #fff;
+  font-weight: 600;
+}
+.story .wiom-moment {
+  background: rgba(217, 0, 141, 0.08);
+  border-left: 3px solid #D9008D;
+  padding: 16px 20px;
+  border-radius: 0 10px 10px 0;
+  margin: 24px 0;
+  font-size: 15px;
+  color: rgba(255,255,255,0.85);
+}
+
+/* ===== EPISODES ===== */
+.episodes {
+  margin: 44px 0;
+}
+.episodes h2 {
+  font-size: 18px;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 20px;
+}
+.ep-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.ep {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 10px;
+  transition: background 0.2s;
+}
+.ep:hover {
+  background: rgba(255,255,255,0.06);
+}
+.ep-num {
+  font-size: 12px;
+  font-weight: 700;
+  color: rgba(255,255,255,0.3);
+  min-width: 22px;
+}
+.ep-date {
+  flex: 1;
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.7);
+}
+.ep-status {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 50px;
+  letter-spacing: 0.5px;
+}
+.ep-status.live {
+  background: #D9008D;
+  color: #fff;
+}
+.ep-status.upcoming {
+  background: rgba(255,255,255,0.06);
+  color: rgba(255,255,255,0.4);
+}
+.ep.is-live {
+  border-color: rgba(217,0,141,0.2);
+  background: rgba(217,0,141,0.04);
+}
+
+/* ===== WATCH LINK ===== */
+.watch-section {
+  text-align: center;
+  margin: 44px 0 20px;
+}
+.watch-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 32px;
+  background: #D9008D;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 50px;
+  font-size: 15px;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+.watch-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px rgba(217,0,141,0.35);
+}
+.watch-note {
+  margin-top: 14px;
+  font-size: 13px;
+  color: rgba(255,255,255,0.3);
+}
+
+/* ===== SHARE ===== */
+.share {
+  text-align: center;
+  margin-top: 36px;
+  padding-top: 28px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+.share p {
+  font-size: 13px;
+  color: rgba(255,255,255,0.35);
+  margin-bottom: 12px;
+}
+.share-links {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+.share-links a {
+  font-size: 13px;
+  color: rgba(255,255,255,0.45);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+.share-links a:hover { color: #D9008D; }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 500px) {
+  .page { padding: 30px 16px 50px; }
+  .ep { padding: 12px 14px; gap: 10px; }
+  .ep-date { font-size: 13px; }
+}
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- OPENER -->
+  <div class="opener">
+    <div class="hey">Team Wiom</div>
+    <h1>TVF just dropped a new series.<br>And <span class="pink">Wiom is in it.</span></h1>
+  </div>
+
+  <!-- TRAILER -->
+  <div class="trailer">
+    <iframe
+      src="https://www.youtube.com/embed/mYtacj7qE-k?si=3H6YuKsFVe4mrOxh"
+      title="TVF HEADSHOT - Trailer"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      allowfullscreen>
+    </iframe>
+  </div>
+
+  <!-- THE STORY -->
+  <div class="story">
+    <p>
+      It's called <span class="highlight">Headshot</span> &mdash; a TVF original about the world of esports.
+      A young gamer trying to go pro, family pressure, rivalries, the whole grind.
+      Siddharth Nigam plays the lead. It's actually really well made.
+    </p>
+
+    <div class="wiom-moment">
+      Wiom shows up across all 5 episodes. Not as an ad &mdash; it's woven into the story.
+      Keep an eye out when you watch.
+    </div>
+
+    <p>
+      Two episodes are already out. If you haven't watched yet, now's a good time &mdash;
+      new episodes are dropping every week.
+    </p>
+  </div>
+
+  <!-- EPISODES -->
+  <div class="episodes">
+    <h2>Episodes</h2>
+    <div class="ep-list">
+      <div class="ep is-live">
+        <div class="ep-num">01</div>
+        <div class="ep-date">March 20</div>
+        <span class="ep-status live">OUT NOW</span>
+      </div>
+      <div class="ep is-live">
+        <div class="ep-num">02</div>
+        <div class="ep-date">March 27</div>
+        <span class="ep-status live">OUT NOW</span>
+      </div>
+      <div class="ep">
+        <div class="ep-num">03</div>
+        <div class="ep-date">April 3</div>
+        <span class="ep-status upcoming">THIS WEEK</span>
+      </div>
+      <div class="ep">
+        <div class="ep-num">04</div>
+        <div class="ep-date">April 10</div>
+        <span class="ep-status upcoming">UPCOMING</span>
+      </div>
+      <div class="ep">
+        <div class="ep-num">05</div>
+        <div class="ep-date">April 17</div>
+        <span class="ep-status upcoming">UPCOMING</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- WATCH -->
+  <div class="watch-section">
+    <a href="https://www.youtube.com/@TheViralFever" target="_blank" class="watch-btn">
+      Watch on YouTube
+    </a>
+    <div class="watch-note">Free on TVF's YouTube channel</div>
+  </div>
+
+  <!-- SHARE -->
+  <div class="share">
+    <p>Know someone who'd enjoy this? Pass it along.</p>
+    <div class="share-links">
+      <a href="https://wa.me/?text=Have%20you%20seen%20TVF%27s%20new%20series%20Headshot%3F%20It%27s%20about%20esports%20and%20it%27s%20actually%20really%20good.%20https%3A%2F%2Fyoutu.be%2FmYtacj7qE-k" target="_blank">WhatsApp</a>
+      <a href="https://twitter.com/intent/tweet?text=Watching%20TVF%27s%20new%20series%20Headshot%20%E2%80%94%20esports%20drama%20done%20right.%20Check%20it%20out%3A%20https%3A%2F%2Fyoutu.be%2FmYtacj7qE-k" target="_blank">X</a>
+      <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fyoutu.be%2FmYtacj7qE-k" target="_blank">LinkedIn</a>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>
