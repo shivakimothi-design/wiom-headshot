@@ -3,427 +3,420 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Have You Seen This? | Wiom in TVF's Headshot</title>
+<title>Wiom x TVF Headshot</title>
 <meta property="og:title" content="TVF just dropped a new series. Wiom is in it.">
 <meta property="og:description" content="Headshot — a TVF Original esports drama. Wiom features across all 5 episodes.">
 <meta property="og:image" content="https://img.youtube.com/vi/mYtacj7qE-k/maxresdefault.jpg">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-* { margin: 0; padding: 0; box-sizing: border-box; }
+*{margin:0;padding:0;box-sizing:border-box}
 
-body {
-  background: #08080c;
-  color: #e0e0e0;
-  font-family: 'Inter', sans-serif;
-  line-height: 1.6;
-  overflow-x: hidden;
-}
-
-/* ===== HERO — FULL SCREEN OPENING ===== */
-.hero {
-  position: relative;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 40px 24px;
-  overflow: hidden;
+:root{
+  --pink:#D9008D;
+  --pink-glow:rgba(217,0,141,0.5);
+  --blue:#00c2ff;
+  --purple:#7B2FFF;
+  --dark:#050508;
 }
 
-/* Background glow */
-.hero::before {
-  content: '';
-  position: absolute;
-  top: -30%;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 800px;
-  height: 800px;
-  background: radial-gradient(circle, rgba(217,0,141,0.12) 0%, rgba(217,0,141,0.03) 40%, transparent 70%);
-  border-radius: 50%;
-  pointer-events: none;
-  animation: breathe 6s ease-in-out infinite;
-}
-@keyframes breathe {
-  0%, 100% { opacity: 0.6; transform: translateX(-50%) scale(1); }
-  50% { opacity: 1; transform: translateX(-50%) scale(1.1); }
+body{
+  background:var(--dark);
+  color:#fff;
+  font-family:'Inter',sans-serif;
+  overflow-x:hidden;
 }
 
-/* Second glow — bottom right */
-.hero::after {
-  content: '';
-  position: absolute;
-  bottom: -20%;
-  right: -10%;
-  width: 500px;
-  height: 500px;
-  background: radial-gradient(circle, rgba(88,28,255,0.08) 0%, transparent 70%);
-  border-radius: 50%;
-  pointer-events: none;
+/* ============ ANIMATED BG ============ */
+.bg-canvas{
+  position:fixed;
+  inset:0;
+  z-index:0;
+  overflow:hidden;
+}
+.bg-orb{
+  position:absolute;
+  border-radius:50%;
+  filter:blur(100px);
+  animation:drift 12s ease-in-out infinite;
+}
+.bg-orb.o1{
+  width:600px;height:600px;
+  top:-15%;left:-10%;
+  background:radial-gradient(circle,rgba(217,0,141,0.18),transparent 70%);
+  animation-duration:10s;
+}
+.bg-orb.o2{
+  width:500px;height:500px;
+  top:40%;right:-15%;
+  background:radial-gradient(circle,rgba(123,47,255,0.12),transparent 70%);
+  animation-duration:14s;
+  animation-delay:2s;
+}
+.bg-orb.o3{
+  width:400px;height:400px;
+  bottom:-10%;left:30%;
+  background:radial-gradient(circle,rgba(0,194,255,0.08),transparent 70%);
+  animation-duration:11s;
+  animation-delay:4s;
+}
+@keyframes drift{
+  0%,100%{transform:translate(0,0) scale(1)}
+  25%{transform:translate(30px,-20px) scale(1.05)}
+  50%{transform:translate(-20px,30px) scale(0.95)}
+  75%{transform:translate(15px,15px) scale(1.03)}
 }
 
-.hero-content {
-  position: relative;
-  z-index: 1;
-  max-width: 640px;
+/* Noise overlay */
+.bg-canvas::after{
+  content:'';
+  position:absolute;inset:0;
+  background:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  opacity:0.4;
+  pointer-events:none;
 }
 
-.hero-tag {
-  display: inline-block;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-  color: rgba(255,255,255,0.35);
-  margin-bottom: 28px;
-  opacity: 0;
-  animation: fadeIn 0.8s ease forwards 0.2s;
+/* ============ HERO ============ */
+.hero{
+  position:relative;
+  z-index:1;
+  min-height:100vh;
+  min-height:100dvh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:40px 24px;
 }
 
-.hero-title {
-  font-size: clamp(30px, 7vw, 54px);
-  font-weight: 900;
-  line-height: 1.15;
-  color: #fff;
-  letter-spacing: -0.5px;
-  opacity: 0;
-  animation: fadeUp 0.9s ease forwards 0.4s;
+.hero-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  background:rgba(217,0,141,0.1);
+  border:1px solid rgba(217,0,141,0.25);
+  padding:8px 20px;
+  border-radius:60px;
+  font-size:12px;
+  font-weight:600;
+  color:var(--pink);
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  margin-bottom:32px;
+  opacity:0;animation:popIn .6s ease forwards .2s;
 }
-.hero-title .pink {
-  color: #D9008D;
-  position: relative;
+.hero-badge .dot{
+  width:6px;height:6px;
+  background:var(--pink);
+  border-radius:50%;
+  animation:blink 1.4s ease-in-out infinite;
 }
-.hero-title .pink::after {
-  content: '';
-  position: absolute;
-  bottom: -2px;
-  left: 0;
-  width: 100%;
-  height: 3px;
-  background: linear-gradient(90deg, #D9008D, rgba(217,0,141,0));
-  border-radius: 2px;
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+
+.hero-title{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:clamp(32px,8vw,72px);
+  font-weight:700;
+  line-height:1.05;
+  letter-spacing:-2px;
+  opacity:0;animation:popIn .7s ease forwards .4s;
+}
+.hero-title .line2{
+  display:block;
+  background:linear-gradient(135deg,var(--pink),var(--purple),var(--blue));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
 }
 
-.hero-sub {
-  font-size: 16px;
-  color: rgba(255,255,255,0.45);
-  margin-top: 20px;
-  font-weight: 400;
-  opacity: 0;
-  animation: fadeIn 0.8s ease forwards 0.8s;
+.hero-sub{
+  margin-top:24px;
+  font-size:clamp(15px,2.5vw,18px);
+  color:rgba(255,255,255,0.45);
+  font-weight:400;
+  max-width:440px;
+  opacity:0;animation:popIn .6s ease forwards .7s;
 }
 
-.scroll-hint {
-  position: absolute;
-  bottom: 32px;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  opacity: 0;
-  animation: fadeIn 1s ease forwards 1.4s;
-}
-.scroll-hint span {
-  font-size: 11px;
-  color: rgba(255,255,255,0.2);
-  letter-spacing: 2px;
-  text-transform: uppercase;
-}
-.scroll-arrow {
-  width: 20px;
-  height: 20px;
-  border-right: 2px solid rgba(255,255,255,0.15);
-  border-bottom: 2px solid rgba(255,255,255,0.15);
-  transform: rotate(45deg);
-  animation: bounce 2s ease-in-out infinite;
-}
-@keyframes bounce {
-  0%, 100% { transform: rotate(45deg) translateY(0); }
-  50% { transform: rotate(45deg) translateY(6px); }
+@keyframes popIn{
+  from{opacity:0;transform:translateY(16px) scale(0.97)}
+  to{opacity:1;transform:translateY(0) scale(1)}
 }
 
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(24px); }
-  to { opacity: 1; transform: translateY(0); }
+.scroll-cue{
+  position:absolute;
+  bottom:28px;
+  left:50%;transform:translateX(-50%);
+  opacity:0;animation:popIn .5s ease forwards 1.2s;
 }
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
+.scroll-cue .arrow{
+  width:24px;height:24px;
+  border-right:2px solid rgba(255,255,255,0.15);
+  border-bottom:2px solid rgba(255,255,255,0.15);
+  transform:rotate(45deg);
+  animation:bob 2s ease-in-out infinite;
+}
+@keyframes bob{0%,100%{transform:rotate(45deg) translateY(0)}50%{transform:rotate(45deg) translateY(8px)}}
+
+/* ============ MAIN ============ */
+.main{
+  position:relative;z-index:1;
+  max-width:720px;
+  margin:0 auto;
+  padding:0 24px 80px;
 }
 
-/* ===== CONTENT SECTION ===== */
-.content {
-  max-width: 680px;
-  margin: 0 auto;
-  padding: 0 24px 80px;
-}
-
-/* ===== TRAILER ===== */
-.trailer {
-  margin: 0 0 60px;
-  border-radius: 16px;
-  overflow: hidden;
-  aspect-ratio: 16/9;
+/* ============ TRAILER ============ */
+.trailer-wrap{
+  position:relative;
+  margin-bottom:64px;
+  border-radius:20px;
+  overflow:hidden;
+  aspect-ratio:16/9;
+  /* Glowing border effect */
   box-shadow:
-    0 0 0 1px rgba(217,0,141,0.15),
-    0 20px 60px rgba(0,0,0,0.7),
-    0 0 80px rgba(217,0,141,0.06);
-  transform: translateY(0);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+    0 0 0 1px rgba(217,0,141,0.2),
+    0 0 60px rgba(217,0,141,0.1),
+    0 0 120px rgba(123,47,255,0.06),
+    0 30px 80px rgba(0,0,0,0.6);
 }
-.trailer:hover {
-  transform: translateY(-4px);
-  box-shadow:
-    0 0 0 1px rgba(217,0,141,0.25),
-    0 24px 70px rgba(0,0,0,0.8),
-    0 0 100px rgba(217,0,141,0.1);
+.trailer-wrap::before{
+  content:'';
+  position:absolute;inset:-2px;
+  border-radius:22px;
+  background:linear-gradient(135deg,var(--pink),var(--purple),var(--blue),var(--pink));
+  background-size:300% 300%;
+  animation:borderGlow 6s ease infinite;
+  z-index:-1;
+  opacity:0.4;
 }
-.trailer iframe {
-  width: 100%;
-  height: 100%;
-  border: none;
+@keyframes borderGlow{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
 }
-
-/* ===== THE STORY ===== */
-.story {
-  margin: 0 0 50px;
-  font-size: 17px;
-  color: rgba(255,255,255,0.65);
-}
-.story p {
-  margin-bottom: 18px;
-}
-.story .highlight {
-  color: #fff;
-  font-weight: 600;
+.trailer-wrap iframe{
+  width:100%;height:100%;border:none;
+  border-radius:20px;
 }
 
-.wiom-moment {
-  position: relative;
-  background: linear-gradient(135deg, rgba(217,0,141,0.08), rgba(88,28,255,0.05));
-  border: 1px solid rgba(217,0,141,0.12);
-  border-left: 3px solid #D9008D;
-  padding: 20px 24px;
-  border-radius: 0 14px 14px 0;
-  margin: 28px 0;
-  font-size: 16px;
-  color: rgba(255,255,255,0.85);
-  line-height: 1.7;
+/* ============ STORY TEXT ============ */
+.story{
+  font-size:17px;
+  color:rgba(255,255,255,0.6);
+  line-height:1.75;
+  margin-bottom:48px;
 }
-.wiom-moment::before {
-  content: '';
-  position: absolute;
-  top: 0; left: -3px; bottom: 0;
-  width: 3px;
-  background: linear-gradient(180deg, #D9008D, #581CFF);
+.story p{margin-bottom:16px}
+.story strong{color:#fff;font-weight:600}
+
+.callout{
+  position:relative;
+  background:linear-gradient(135deg,rgba(217,0,141,0.06),rgba(123,47,255,0.04));
+  border:1px solid rgba(217,0,141,0.12);
+  border-radius:16px;
+  padding:24px 28px;
+  margin:28px 0;
+  font-size:16px;
+  color:rgba(255,255,255,0.8);
+  line-height:1.7;
+  overflow:hidden;
+}
+.callout::before{
+  content:'';
+  position:absolute;top:0;left:0;bottom:0;
+  width:3px;
+  background:linear-gradient(180deg,var(--pink),var(--purple));
+  border-radius:3px 0 0 3px;
+}
+.callout .emoji{font-size:22px;margin-right:6px}
+
+/* ============ EPISODE CARDS ============ */
+.episodes{margin-bottom:48px}
+.episodes h2{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:22px;font-weight:700;
+  margin-bottom:20px;
+  letter-spacing:-0.5px;
 }
 
-/* ===== EPISODES ===== */
-.episodes {
-  margin: 0 0 50px;
+.ep-grid{
+  display:flex;flex-direction:column;
+  gap:10px;
 }
-.episodes h2 {
-  font-size: 16px;
-  font-weight: 700;
-  color: rgba(255,255,255,0.5);
-  margin-bottom: 18px;
-  letter-spacing: 0.5px;
+.ep-card{
+  display:flex;align-items:center;gap:16px;
+  padding:18px 22px;
+  background:rgba(255,255,255,0.025);
+  border:1px solid rgba(255,255,255,0.05);
+  border-radius:14px;
+  transition:all .25s ease;
+  text-decoration:none;color:inherit;
+  cursor:default;
 }
-.ep-list {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-.ep {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  padding: 16px 20px;
-  background: rgba(255,255,255,0.02);
-  border: 1px solid rgba(255,255,255,0.05);
-  border-radius: 12px;
-  transition: all 0.25s ease;
-}
-.ep:hover {
-  background: rgba(255,255,255,0.05);
-  border-color: rgba(255,255,255,0.1);
-  transform: translateX(4px);
-}
-.ep-num {
-  font-size: 24px;
-  font-weight: 800;
-  color: rgba(255,255,255,0.08);
-  min-width: 36px;
-  font-variant-numeric: tabular-nums;
-}
-.ep-date {
-  flex: 1;
-  font-size: 15px;
-  font-weight: 500;
-  color: rgba(255,255,255,0.65);
-}
-.ep-status {
-  font-size: 10px;
-  font-weight: 700;
-  padding: 5px 14px;
-  border-radius: 50px;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-}
-.ep-status.live {
-  background: linear-gradient(135deg, #D9008D, #ff1493);
-  color: #fff;
-  box-shadow: 0 2px 12px rgba(217,0,141,0.3);
-}
-.ep-status.thisweek {
-  background: rgba(217,0,141,0.12);
-  color: #D9008D;
-  border: 1px solid rgba(217,0,141,0.2);
-}
-.ep-status.upcoming {
-  background: rgba(255,255,255,0.04);
-  color: rgba(255,255,255,0.3);
-}
-.ep.is-live {
-  border-color: rgba(217,0,141,0.15);
-  background: rgba(217,0,141,0.03);
-}
-.ep.is-live .ep-num { color: rgba(217,0,141,0.2); }
-.ep.is-live .ep-date { color: rgba(255,255,255,0.8); }
-
-.ep.is-thisweek {
-  border-color: rgba(217,0,141,0.1);
+a.ep-card{cursor:pointer}
+.ep-card:hover{
+  background:rgba(255,255,255,0.05);
+  border-color:rgba(255,255,255,0.1);
+  transform:translateX(6px);
 }
 
-/* ===== WATCH LINK ===== */
-.watch-section {
-  text-align: center;
-  margin: 50px 0 24px;
+.ep-num{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:28px;font-weight:700;
+  color:rgba(255,255,255,0.06);
+  min-width:40px;
+  transition:color .25s;
 }
-.watch-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 16px 36px;
-  background: linear-gradient(135deg, #D9008D, #c2007e);
-  color: #fff;
-  text-decoration: none;
-  border-radius: 60px;
-  font-size: 15px;
-  font-weight: 600;
-  transition: all 0.25s ease;
-  box-shadow: 0 4px 20px rgba(217,0,141,0.25);
-}
-.watch-btn:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 8px 32px rgba(217,0,141,0.4);
-}
-.watch-btn svg {
-  width: 18px;
-  height: 18px;
-  fill: #fff;
-}
-.watch-note {
-  margin-top: 14px;
-  font-size: 13px;
-  color: rgba(255,255,255,0.25);
+.ep-card:hover .ep-num{color:rgba(255,255,255,0.12)}
+
+.ep-mid{flex:1}
+.ep-title{font-size:15px;font-weight:600;color:rgba(255,255,255,0.75)}
+.ep-date{font-size:12px;color:rgba(255,255,255,0.3);margin-top:2px}
+
+.ep-tag{
+  font-size:10px;font-weight:700;
+  padding:6px 14px;
+  border-radius:50px;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  white-space:nowrap;
 }
 
-/* ===== SHARE ===== */
-.share {
-  text-align: center;
-  margin-top: 40px;
-  padding-top: 32px;
-  border-top: 1px solid rgba(255,255,255,0.05);
+/* Live episodes */
+.ep-card.live{
+  border-color:rgba(217,0,141,0.2);
+  background:linear-gradient(135deg,rgba(217,0,141,0.04),rgba(123,47,255,0.02));
 }
-.share p {
-  font-size: 14px;
-  color: rgba(255,255,255,0.3);
-  margin-bottom: 14px;
+.ep-card.live .ep-num{color:rgba(217,0,141,0.2)}
+.ep-card.live .ep-title{color:#fff}
+.ep-card.live:hover{
+  border-color:rgba(217,0,141,0.35);
+  background:linear-gradient(135deg,rgba(217,0,141,0.07),rgba(123,47,255,0.04));
 }
-.share-links {
-  display: flex;
-  justify-content: center;
-  gap: 24px;
-}
-.share-links a {
-  font-size: 13px;
-  color: rgba(255,255,255,0.35);
-  text-decoration: none;
-  font-weight: 500;
-  padding: 6px 16px;
-  border-radius: 50px;
-  border: 1px solid rgba(255,255,255,0.06);
-  transition: all 0.2s;
-}
-.share-links a:hover {
-  color: #D9008D;
-  border-color: rgba(217,0,141,0.2);
-  background: rgba(217,0,141,0.05);
+.tag-live{
+  background:linear-gradient(135deg,var(--pink),#ff1493);
+  color:#fff;
+  box-shadow:0 2px 14px rgba(217,0,141,0.35);
 }
 
-/* ===== DIVIDER ===== */
-.divider {
-  width: 40px;
-  height: 2px;
-  background: linear-gradient(90deg, #D9008D, transparent);
-  margin: 0 auto 50px;
-  border-radius: 2px;
+/* This week */
+.ep-card.soon{border-color:rgba(217,0,141,0.1)}
+.tag-soon{
+  background:rgba(217,0,141,0.1);
+  color:var(--pink);
+  border:1px solid rgba(217,0,141,0.2);
 }
 
-/* ===== SCROLL REVEAL ===== */
-.reveal {
-  opacity: 0;
-  transform: translateY(28px);
-  transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.reveal.visible {
-  opacity: 1;
-  transform: translateY(0);
+/* Upcoming */
+.tag-upcoming{
+  background:rgba(255,255,255,0.03);
+  color:rgba(255,255,255,0.25);
 }
 
-/* ===== RESPONSIVE ===== */
-@media (max-width: 500px) {
-  .content { padding: 0 16px 60px; }
-  .ep { padding: 14px 16px; gap: 12px; }
-  .ep-num { font-size: 20px; min-width: 28px; }
-  .ep-date { font-size: 14px; }
-  .story { font-size: 16px; }
-  .share-links { gap: 12px; }
-  .share-links a { padding: 6px 12px; font-size: 12px; }
+/* ============ CTA ============ */
+.cta{
+  text-align:center;
+  margin-bottom:40px;
+}
+.cta-btn{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:16px 40px;
+  background:linear-gradient(135deg,var(--pink),var(--purple));
+  color:#fff;text-decoration:none;
+  border-radius:60px;
+  font-size:16px;font-weight:600;
+  transition:all .25s ease;
+  box-shadow:0 4px 24px rgba(217,0,141,0.3),0 0 60px rgba(217,0,141,0.08);
+}
+.cta-btn:hover{
+  transform:translateY(-3px) scale(1.02);
+  box-shadow:0 8px 36px rgba(217,0,141,0.45),0 0 80px rgba(217,0,141,0.12);
+}
+.cta-btn svg{width:20px;height:20px;fill:#fff}
+.cta-sub{
+  margin-top:14px;
+  font-size:13px;
+  color:rgba(255,255,255,0.2);
+}
+
+/* ============ SHARE ============ */
+.share{
+  text-align:center;
+  margin-top:44px;
+  padding-top:32px;
+  border-top:1px solid rgba(255,255,255,0.04);
+}
+.share p{font-size:14px;color:rgba(255,255,255,0.25);margin-bottom:14px}
+.share-row{
+  display:flex;justify-content:center;gap:10px;flex-wrap:wrap;
+}
+.share-row a{
+  font-size:12px;font-weight:600;
+  color:rgba(255,255,255,0.35);
+  text-decoration:none;
+  padding:8px 18px;
+  border-radius:50px;
+  border:1px solid rgba(255,255,255,0.06);
+  background:rgba(255,255,255,0.02);
+  transition:all .2s;
+  letter-spacing:0.3px;
+}
+.share-row a:hover{
+  color:var(--pink);
+  border-color:rgba(217,0,141,0.25);
+  background:rgba(217,0,141,0.05);
+  transform:translateY(-2px);
+}
+
+/* ============ SCROLL REVEAL ============ */
+.reveal{
+  opacity:0;
+  transform:translateY(32px);
+  transition:all .8s cubic-bezier(.16,1,.3,1);
+}
+.reveal.vis{opacity:1;transform:translateY(0)}
+
+/* ============ RESPONSIVE ============ */
+@media(max-width:520px){
+  .main{padding:0 16px 60px}
+  .ep-card{padding:14px 16px;gap:12px}
+  .ep-num{font-size:22px;min-width:32px}
+  .callout{padding:20px 20px}
+  .trailer-wrap{border-radius:14px}
+  .trailer-wrap::before{border-radius:16px}
+  .trailer-wrap iframe{border-radius:14px}
+  .cta-btn{padding:14px 32px;font-size:15px}
+  .share-row{gap:8px}
 }
 </style>
 </head>
 <body>
 
-<!-- ===== FULL SCREEN HERO ===== -->
+<div class="bg-canvas">
+  <div class="bg-orb o1"></div>
+  <div class="bg-orb o2"></div>
+  <div class="bg-orb o3"></div>
+</div>
+
+<!-- ===== HERO ===== -->
 <section class="hero">
-  <div class="hero-content">
-    <div class="hero-tag">Team Wiom</div>
-    <h1 class="hero-title">
-      TVF just dropped<br>a new series.<br>
-      <span class="pink">Wiom is in it.</span>
-    </h1>
-    <p class="hero-sub">
-      Headshot &mdash; a 5-episode esports drama.<br>
-      Two episodes are already live. Have you watched yet?
-    </p>
-  </div>
-  <div class="scroll-hint">
-    <span>Watch</span>
-    <div class="scroll-arrow"></div>
-  </div>
+  <div class="hero-badge"><span class="dot"></span> Team Wiom</div>
+  <h1 class="hero-title">
+    TVF just dropped<br>a new series.
+    <span class="line2">Wiom is in it.</span>
+  </h1>
+  <p class="hero-sub">
+    5 episodes. 2 already live. Have you watched yet?
+  </p>
+  <div class="scroll-cue"><div class="arrow"></div></div>
 </section>
 
-<!-- ===== CONTENT ===== -->
-<div class="content">
+<!-- ===== MAIN CONTENT ===== -->
+<div class="main">
 
   <!-- TRAILER -->
-  <div class="trailer reveal">
+  <div class="trailer-wrap reveal">
     <iframe
       src="https://www.youtube.com/embed/mYtacj7qE-k?si=3H6YuKsFVe4mrOxh"
       title="TVF HEADSHOT - Trailer"
@@ -432,78 +425,86 @@ body {
     </iframe>
   </div>
 
-  <div class="divider"></div>
-
-  <!-- THE STORY -->
+  <!-- STORY -->
   <div class="story reveal">
     <p>
-      It's called <span class="highlight">Headshot</span> &mdash; a TVF original about the world of competitive gaming.
-      A young guy trying to go pro, family that doesn't get it, rivals who want the same thing.
-      Siddharth Nigam plays the lead. It's actually really well made.
+      It's called <strong>Headshot</strong> — a TVF original set in the world of competitive gaming.
+      A young guy trying to go pro, family that doesn't get it, rivals everywhere.
+      <strong>Siddharth Nigam</strong> plays the lead. It's genuinely well made.
     </p>
 
-    <div class="wiom-moment">
-      Here's the cool part &mdash; Wiom shows up across all 5 episodes. Not as an ad. It's part of the story.
-      Watch and see if you can spot it.
+    <div class="callout">
+      <span class="emoji">👀</span> Here's the fun part — <strong>Wiom shows up across all 5 episodes.</strong>
+      Not as an ad, it's actually part of the story. See if you can spot it.
     </div>
 
     <p>
-      Two episodes are already out and new ones drop every week through April 17.
-      Worth a watch if you haven't seen it yet.
+      Two episodes are out, new ones drop every week. Give it a watch — it's free on YouTube.
     </p>
   </div>
 
   <!-- EPISODES -->
   <div class="episodes reveal">
     <h2>Episodes</h2>
-    <div class="ep-list">
-      <a href="https://www.youtube.com/@TheViralFever" target="_blank" style="text-decoration:none;color:inherit;">
-        <div class="ep is-live">
-          <div class="ep-num">01</div>
+    <div class="ep-grid">
+      <a class="ep-card live" href="https://www.youtube.com/@TheViralFever" target="_blank">
+        <div class="ep-num">01</div>
+        <div class="ep-mid">
+          <div class="ep-title">Episode 1</div>
           <div class="ep-date">March 20</div>
-          <span class="ep-status live">WATCH NOW</span>
         </div>
+        <span class="ep-tag tag-live">WATCH NOW</span>
       </a>
-      <a href="https://www.youtube.com/@TheViralFever" target="_blank" style="text-decoration:none;color:inherit;">
-        <div class="ep is-live">
-          <div class="ep-num">02</div>
+      <a class="ep-card live" href="https://www.youtube.com/@TheViralFever" target="_blank">
+        <div class="ep-num">02</div>
+        <div class="ep-mid">
+          <div class="ep-title">Episode 2</div>
           <div class="ep-date">March 27</div>
-          <span class="ep-status live">WATCH NOW</span>
         </div>
+        <span class="ep-tag tag-live">WATCH NOW</span>
       </a>
-      <div class="ep is-thisweek">
+      <div class="ep-card soon">
         <div class="ep-num">03</div>
-        <div class="ep-date">April 3</div>
-        <span class="ep-status thisweek">THIS WEEK</span>
+        <div class="ep-mid">
+          <div class="ep-title">Episode 3</div>
+          <div class="ep-date">April 3</div>
+        </div>
+        <span class="ep-tag tag-soon">THIS WEEK</span>
       </div>
-      <div class="ep">
+      <div class="ep-card">
         <div class="ep-num">04</div>
-        <div class="ep-date">April 10</div>
-        <span class="ep-status upcoming">UPCOMING</span>
+        <div class="ep-mid">
+          <div class="ep-title">Episode 4</div>
+          <div class="ep-date">April 10</div>
+        </div>
+        <span class="ep-tag tag-upcoming">UPCOMING</span>
       </div>
-      <div class="ep">
+      <div class="ep-card">
         <div class="ep-num">05</div>
-        <div class="ep-date">April 17</div>
-        <span class="ep-status upcoming">UPCOMING</span>
+        <div class="ep-mid">
+          <div class="ep-title">Episode 5</div>
+          <div class="ep-date">April 17</div>
+        </div>
+        <span class="ep-tag tag-upcoming">UPCOMING</span>
       </div>
     </div>
   </div>
 
-  <!-- WATCH -->
-  <div class="watch-section reveal">
-    <a href="https://www.youtube.com/@TheViralFever" target="_blank" class="watch-btn">
+  <!-- CTA -->
+  <div class="cta reveal">
+    <a href="https://www.youtube.com/@TheViralFever" target="_blank" class="cta-btn">
       <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
       Watch on YouTube
     </a>
-    <div class="watch-note">Free on TVF's YouTube channel</div>
+    <div class="cta-sub">Free on TVF's YouTube channel</div>
   </div>
 
   <!-- SHARE -->
   <div class="share reveal">
-    <p>Know someone who'd enjoy this? Pass it along.</p>
-    <div class="share-links">
+    <p>Know someone who'd like this? Pass it along.</p>
+    <div class="share-row">
       <a href="https://wa.me/?text=Have%20you%20seen%20TVF%27s%20new%20series%20Headshot%3F%20It%27s%20about%20esports%20and%20it%27s%20actually%20really%20good.%20https%3A%2F%2Fyoutu.be%2FmYtacj7qE-k" target="_blank">WhatsApp</a>
-      <a href="https://twitter.com/intent/tweet?text=Watching%20TVF%27s%20new%20series%20Headshot%20%E2%80%94%20esports%20drama%20done%20right.%20https%3A%2F%2Fyoutu.be%2FmYtacj7qE-k" target="_blank">X</a>
+      <a href="https://twitter.com/intent/tweet?text=Watching%20TVF%27s%20Headshot%20%E2%80%94%20esports%20drama%20done%20right.%20https%3A%2F%2Fyoutu.be%2FmYtacj7qE-k" target="_blank">X</a>
       <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fyoutu.be%2FmYtacj7qE-k" target="_blank">LinkedIn</a>
     </div>
   </div>
@@ -511,13 +512,10 @@ body {
 </div>
 
 <script>
-// Scroll reveal
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) entry.target.classList.add('visible');
-  });
-}, { threshold: 0.15 });
-document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+const obs=new IntersectionObserver(e=>{
+  e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('vis')})
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
 </script>
 
 </body>
